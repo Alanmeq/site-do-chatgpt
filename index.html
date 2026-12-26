@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alan.dev | Portfólio Pessoal</title>
+
+    <meta name="description" content="Portfólio pessoal de Alan Leandro, estudante de desenvolvimento web.">
+
+    <style>
+        /* CONFIGURAÇÕES GERAIS */
+
+        :root {
+            --bg: #080d18;
+            --surface: #111a2b;
+            --card: #172238;
+            --blue: #3b82f6;
+            --light-blue: #60a5fa;
+            --white: #f8fafc;
+            --gray: #94a3b8;
+            --border: #26354d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--white);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        section {
+            padding: 90px 0;
+            scroll-margin-top: 75px;
+        }
+
+        .section-title {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .section-title span {
+            color: var(--light-blue);
+        }
+
+        .section-description {
+            color: var(--gray);
+            margin-bottom: 35px;
+        }
+
+        /* MENU */
+
+        header {
+            background: rgba(8, 13, 24, 0.95);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+        }
+
+        nav {
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--light-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--light-blue);
+        }
+
+        .menu-btn {
+            display: none;
+            color: white;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* INÍCIO */
+
+        .hero {
+            min-height: 620px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-content {
+            max-width: 620px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #172b49;
+            color: var(--light-blue);
+            border: 1px solid #29476c;
+            padding: 6px 15px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 58px);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: var(--light-blue);
+        }
+
+        .hero h2 {
+            font-size: 23px;
+            color: var(--light-blue);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--blue);
+            color: white;
+            padding: 13px 24px;
+            border-radius: 9px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: var(--light-blue);
+            color: #080d18;
+            transform: translateY(-4px);
+        }
+
+        .hero-image img {
+            width: 300px;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 25px;
+            border: 3px solid var(--blue);
+            box-shadow: 0 0 40px #2563eb40;
+        }
+
+        /* SOBRE MIM */
+
+        .about {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .about-content {
+            max-width: 800px;
+        }
+
+        .about-content p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        /* HABILIDADES */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .skill-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 15px;
+            transition: .3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--light-blue);
+        }
+
+        .skill-card h3 {
+            color: var(--light-blue);
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .skill-card p {
+            color: var(--gray);
+        }
+
+        /* PRÓXIMOS PASSOS */
+
+        .steps {
+            background: var(--surface);
+        }
+
+        .steps-list {
+            background: var(--card);
+            padding: 30px 30px 30px 55px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            color: var(--gray);
+        }
+
+        .steps-list li {
+            padding: 8px 0;
+        }
+
+        /* ROTINA */
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+            min-width: 400px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            color: var(--light-blue);
+            background: var(--card);
+        }
+
+        td {
+            color: var(--gray);
+        }
+
+        tr:hover td {
+            background: #172238;
+        }
+
+        /* PROJETOS */
+
+        .projects {
+            background: var(--surface);
+        }
+
+        .project-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 15px;
+            transition: .3s;
+        }
+
+        .project-card:hover {
+            border-color: var(--blue);
+            transform: translateY(-5px);
+        }
+
+        .project-card h3 {
+            color: var(--light-blue);
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: var(--gray);
+        }
+
+        .project-status {
+            display: inline-block;
+            margin-top: 15px;
+            color: #86efac;
+            font-size: 13px;
+        }
+
+        /* CONTATO */
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 30px 15px;
+            text-align: center;
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        /* ANIMAÇÃO */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 768px) {
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: var(--surface);
+                flex-direction: column;
+                padding: 25px;
+                gap: 20px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 60px 0;
+            }
+
+            .hero-image img {
+                width: 230px;
+                height: 270px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 29px;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- MENU DE NAVEGAÇÃO -->
+
+    <header>
+        <nav class="container">
+
+            <a href="#inicio" class="logo">
+                ALAN<span>.DEV</span>
+            </a>
+
+            <button class="menu-btn" id="menu-btn"
+                aria-label="Abrir menu" aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre mim</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#estudos">Estudos</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="hero container" id="inicio">
+
+            <div class="hero-content reveal">
+
+                <span class="tag">Bem-vindo ao meu portfólio</span>
+
+                <h1>
+                    Olá, eu sou <span>Alan Leandro</span>
+                </h1>
+
+                <h2>Estudante e futuro desenvolvedor Front-End.</h2>
+
+                <p>
+                    Sou de São Paulo e estou me dedicando a aprender
+                    desenvolvimento web, estudando HTML, CSS e JavaScript
+                    para entrar no mercado da tecnologia.
+                </p>
+
+                <a href="#sobre" class="btn">
+                    Conheça minha jornada ↗️
+                </a>
+
+            </div>
+
+            <div class="hero-image reveal">
+
+                <!-- COLOQUE SUA FOTO NA PASTA img -->
+
+                <img src="fp.jpeg"
+                     alt="Fotografia de Alan Leandro">
+
+            </div>
+
+        </section>
+
+        <!-- SOBRE MIM -->
+
+        <section class="about" id="sobre">
+
+            <div class="container about-content reveal">
+
+                <span class="tag">Quem sou eu?</span>
+
+                <h2 class="section-title">
+                    Sobre <span>mim</span>
+                </h2>
+
+                <p>
+                    Meu nome é Alan Leandro Mamani Maraza.
+                    Sou estudante de Administração e tenho interesse
+                    pela área de tecnologia e desenvolvimento web.
+                </p>
+
+                <p>
+                    Atualmente estou aprendendo programação e
+                    desenvolvendo minhas habilidades em HTML,
+                    CSS e JavaScript.
+                </p>
+
+                <p>
+                    Meu objetivo é construir projetos próprios,
+                    conquistar oportunidades profissionais e
+                    crescer como desenvolvedor.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- HABILIDADES -->
+
+        <section class="container" id="habilidades">
+
+            <div class="reveal">
+
+                <span class="tag">Minha evolução</span>
+
+                <h2 class="section-title">
+                    O que estou <span>aprendendo</span>
+                </h2>
+
+                <p class="section-description">
+                    Tecnologias que fazem parte da minha jornada.
+                </p>
+
+            </div>
+
+            <div class="skills-grid">
+
+                <article class="skill-card reveal">
+                    <h3>HTML</h3>
+                    <p>
+                        Aprendendo a criar a estrutura
+                        e organizar os elementos de uma página web.
+                    </p>
+                </article>
+
+                <article class="skill-card reveal">
+                    <h3>CSS</h3>
+                    <p>
+                        Aprendendo a estilizar páginas,
+                        trabalhar com cores e criar layouts modernos.
+                    </p>
+                </article>
+
+                <article class="skill-card reveal">
+                    <h3>JavaScript</h3>
+                    <p>
+                        Próximo passo: aprender a criar
+                        interações e funcionalidades para sites.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- PRÓXIMOS PASSOS -->
+
+        <section class="steps" id="estudos">
+
+            <div class="container reveal">
+
+                <span class="tag">Meu planejamento</span>
+
+                <h2 class="section-title">
+                    Meus próximos <span>passos</span>
+                </h2>
+
+                <ol class="steps-list">
+                    <li>Terminar de aprender HTML.</li>
+                    <li>Aprender CSS.</li>
+                    <li>Aprender JavaScript.</li>
+                    <li>Desenvolver projetos próprios.</li>
+                    <li>Construir meu portfólio profissional.</li>
+                </ol>
+
+                <h2 class="section-title" style="margin-top: 50px;">
+                    Minha rotina de <span>estudos</span>
+                </h2>
+
+                <p class="section-description">
+                    Organização semanal dos meus estudos.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Dia</th>
+                                <th>Assunto</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Segunda</td>
+                                <td>Aula nova de HTML</td>
+                            </tr>
+
+                            <tr>
+                                <td>Terça</td>
+                                <td>Revisão de exercícios</td>
+                            </tr>
+
+                            <tr>
+                                <td>Quarta</td>
+                                <td>Aula nova de HTML</td>
+                            </tr>
+
+                            <tr>
+                                <td>Quinta</td>
+                                <td>Vídeos de curso em vídeo</td>
+                            </tr>
+
+                            <tr>
+                                <td>Sexta</td>
+                                <td>Aula nova de HTML</td>
+                            </tr>
+
+                            <tr>
+                                <td>Sábado</td>
+                                <td>Projeto livre na página</td>
+                            </tr>
+
+                            <tr>
+                                <td>Domingo</td>
+                                <td>Descanso</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROJETOS -->
+
+        <section class="projects" id="projetos">
+
+            <div class="container reveal">
+
+                <span class="tag">Meu trabalho</span>
+
+                <h2 class="section-title">
+                    Meus <span>projetos</span>
+                </h2>
+
+                <p class="section-description">
+                    Aqui vou apresentar os projetos que desenvolver
+                    durante minha jornada na programação.
+                </p>
+
+                <article class="project-card">
+
+                    <h3>Meu primeiro portfólio</h3>
+
+                    <p>
+                        Desenvolvimento de uma página pessoal
+                        utilizando HTML, CSS e JavaScript.
+                    </p>
+
+                    <span class="project-status">
+                        ● Em desenvolvimento
+                    </span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- CONTATO -->
+
+        <section class="container contact reveal" id="contato">
+
+            <span class="tag">Vamos conversar?</span>
+
+            <h2 class="section-title">
+                Entre em <span>contato</span>
+            </h2>
+
+            <p>
+                Obrigado por conhecer meu portfólio!
+                Acompanhe minha jornada e meus projetos.
+            </p>
+
+            <!-- TROQUE PELO SEU USUÁRIO DO INSTAGRAM -->
+
+            <a href="https://www.instagram.com/alan_maraza/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn">
+                Meu Instagram ↗️
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <p>
+            © <span id="year"></span> Alan Leandro.
+            Todos os direitos reservados.
+        </p>
+
+        <p>Desenvolvido com HTML, CSS e JavaScript.</p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // MENU MOBILE
+
+        const menuBtn = document.getElementById("menu-btn");
+        const navLinks = document.getElementById("nav-links");
+
+        menuBtn.addEventListener("click", () => {
+
+            const aberto = navLinks.classList.toggle("active");
+
+            menuBtn.textContent = aberto ? "✕" : "☰";
+
+            menuBtn.setAttribute("aria-expanded", aberto);
+
+        });
+
+        // FECHAR MENU AO CLICAR EM UM LINK
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("active");
+
+                menuBtn.textContent = "☰";
+
+                menuBtn.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+        // ANO AUTOMÁTICO
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        // ANIMAÇÕES AO ROLAR A PÁGINA
+
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.15
+        });
+
+        document.querySelectorAll(".reveal").forEach(element => {
+
+            observer.observe(element);
+
+        });
+
+    </script>
+
+</body>
+</html>
